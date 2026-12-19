@@ -3,21 +3,27 @@
 {% block content %}
 <h1>Create account</h1>
 <p class="sub">It only takes a minute</p>
-<form method="post" action="{{ url_for('register_page') }}">
+<form method="post" action="{{ url_for('main.register_page') }}">
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
   <label for="full_name">Full name <span class="opt">(optional)</span></label>
-  <input id="full_name" name="full_name" value="{{ form.get('full_name', '') }}" autocomplete="name">
+  <input id="full_name" name="full_name" value="{{ form.get('full_name', '') }}"
+         maxlength="100" autocomplete="name">
   <label for="email">Email <span class="opt">(optional)</span></label>
-  <input id="email" name="email" type="email" value="{{ form.get('email', '') }}" autocomplete="email">
+  <input id="email" name="email" type="email" value="{{ form.get('email', '') }}"
+         maxlength="254" autocomplete="email">
   <label for="username">Username</label>
   <input id="username" name="username" value="{{ form.get('username', '') }}" required
          minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]+" autocomplete="username"
-         title="3-30 characters: letters, numbers, _ . -">
+         title="3-30 characters: letters, numbers, _ . - (stored in lowercase)">
   <label for="password">Password</label>
-  <input id="password" name="password" type="password" required minlength="6" autocomplete="new-password">
+  <input id="password" name="password" type="password" required minlength="12" maxlength="128"
+         autocomplete="new-password" aria-describedby="password-hint">
+  <p class="hint" id="password-hint">12-128 characters, with at least three of: lowercase,
+    uppercase, numbers, symbols. Must not contain your username.</p>
   <label for="confirm">Confirm password</label>
-  <input id="confirm" name="confirm" type="password" required minlength="6" autocomplete="new-password">
+  <input id="confirm" name="confirm" type="password" required minlength="12" maxlength="128"
+         autocomplete="new-password">
   <button type="submit">Register</button>
 </form>
-<p class="alt">Already have an account? <a href="{{ url_for('login_page') }}">Log in</a></p>
+<p class="alt">Already have an account? <a href="{{ url_for('main.login_page') }}">Log in</a></p>
 {% endblock %}

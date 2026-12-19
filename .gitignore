@@ -13,11 +13,19 @@ dist/
 # App secrets & local data
 .secret_key
 .env
+.env.*
+!.env.example
+instance/
 *.db
 *.sqlite3
 
 # Logs
 *.log
+
+# Test artefacts
+.pytest_cache/
+.coverage
+htmlcov/
 
 # Editors / OS
 .vscode/
