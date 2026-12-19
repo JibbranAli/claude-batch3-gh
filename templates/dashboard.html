@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block width %}560px{% endblock %}
+{% block content %}
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; }
+  th { color: #6b7280; font-weight: 600; width: 40%; }
+  h2 { font-size: 16px; margin: 26px 0 4px; }
+  .ok { color: #15803d; } .bad { color: #b91c1c; }
+  .logout button { background: #374151; } .logout button:hover { background: #111827; }
+</style>
+<h1>Hello, {{ user.full_name or user.username }} 👋</h1>
+<p class="sub">You are logged in.</p>
+
+<h2>Your account</h2>
+<table>
+  <tr><th>User ID</th><td>{{ user.id }}</td></tr>
+  <tr><th>Username</th><td>{{ user.username }}</td></tr>
+  <tr><th>Full name</th><td>{{ user.full_name or '—' }}</td></tr>
+  <tr><th>Email</th><td>{{ user.email or '—' }}</td></tr>
+  <tr><th>Registered</th><td>{{ user.created_at }} UTC</td></tr>
+  <tr><th>Total logins</th><td>{{ user.login_count or 0 }}</td></tr>
+</table>
+
+<h2>Recent login attempts</h2>
+<table>
+  <tr><th style="width:auto">Time (UTC)</th><th style="width:auto">IP</th><th style="width:auto">Result</th></tr>
+  {% for h in history %}
+  <tr>
+    <td>{{ h.created_at }}</td><td>{{ h.ip_address }}</td>
+    <td class="{{ 'ok' if h.success else 'bad' }}">{{ 'Success' if h.success else 'Failed' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<form class="logout" method="post" action="{{ url_for('logout') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <button type="submit">Log out</button>
+</form>
+{% endblock %}
