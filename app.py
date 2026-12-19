@@ -26,7 +26,8 @@ from security import ValidationError
 
 log = logging.getLogger("shopmart")
 
-PASSWORD_HASH_METHOD = "scrypt"
+# Bandit B105 false positive: this is the hash algorithm name, not a password.
+PASSWORD_HASH_METHOD = "scrypt"  # nosec B105
 SCHEMA_VERSION = "2"
 TRUE_VALUES = {"1", "true", "yes", "on"}
 SECRET_KEY_MIN_LENGTH = 32
@@ -175,15 +176,15 @@ def close_db(_exc=None):
 
 # Each migration is a fixed SQL statement; nothing is interpolated into SQL (finding
 # from app.py:73 in v1).
-COLUMN_MIGRATIONS = {
-    "full_name": "ALTER TABLE users ADD COLUMN full_name TEXT",
-    "email": "ALTER TABLE users ADD COLUMN email TEXT",
-    "last_login": "ALTER TABLE users ADD COLUMN last_login TIMESTAMP",
-    "login_count": "ALTER TABLE users ADD COLUMN login_count INTEGER DEFAULT 0",
-    "is_admin": "ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0",
-    "disabled": "ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0",
-    "password_changed_at": "ALTER TABLE users ADD COLUMN password_changed_at TIMESTAMP",
-}
+COLUMN_MIGRATIONS = (
+    ("full_name", "ALTER TABLE users ADD COLUMN full_name TEXT"),
+    ("email", "ALTER TABLE users ADD COLUMN email TEXT"),
+    ("last_login", "ALTER TABLE users ADD COLUMN last_login TIMESTAMP"),
+    ("login_count", "ALTER TABLE users ADD COLUMN login_count INTEGER DEFAULT 0"),
+    ("is_admin", "ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0"),
+    ("disabled", "ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0"),
+    ("password_changed_at", "ALTER TABLE users ADD COLUMN password_changed_at TIMESTAMP"),
+)
 
 
 def prepare_db_file(path):
@@ -215,7 +216,7 @@ def init_db():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )""")
     cols = {r["name"] for r in db.execute("PRAGMA table_info(users)")}
-    for name, statement in COLUMN_MIGRATIONS.items():
+    for name, statement in COLUMN_MIGRATIONS:
         if name not in cols:
             db.execute(statement)
     db.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email)")
