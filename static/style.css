@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f1f4f9; color: #1f2937; padding: 20px;
+}
+.card {
+  background: #fff; width: 100%; max-width: 400px;
+  padding: 32px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.08);
+}
+.card.wide { max-width: 560px; }
+h1 { margin: 0 0 6px; font-size: 24px; }
+.sub { margin: 0 0 24px; color: #6b7280; font-size: 14px; }
+label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+input {
+  width: 100%; padding: 10px 12px; font-size: 15px;
+  border: 1px solid #d1d5db; border-radius: 8px;
+}
+input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+button {
+  width: 100%; margin-top: 22px; padding: 11px; font-size: 15px; font-weight: 600;
+  color: #fff; background: #2563eb; border: 0; border-radius: 8px; cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+.alt { margin-top: 18px; text-align: center; font-size: 14px; color: #6b7280; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.flash { padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 12px; }
+.flash.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.flash.success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.opt { font-weight: 400; color: #9ca3af; }
+.hint { margin: 6px 0 0; font-size: 12px; color: #6b7280; }
+.version {
+  position: fixed; bottom: 12px; right: 12px; padding: 3px 9px; font-size: 12px; font-weight: 600;
+  color: #fff; background: #2563eb; border-radius: 999px;
+}
+
+/* dashboard */
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; }
+th { color: #6b7280; font-weight: 600; width: 40%; }
+table.history th { width: auto; }
+h2 { font-size: 16px; margin: 26px 0 4px; }
+.ok { color: #15803d; } .bad { color: #b91c1c; }
+.logout button { background: #374151; } .logout button:hover { background: #111827; }
+.logout.all button { background: #fff; color: #374151; border: 1px solid #d1d5db; margin-top: 10px; }
+.logout.all button:hover { background: #f3f4f6; }

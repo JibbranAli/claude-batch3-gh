@@ -1,0 +1,19 @@
+# Keep secrets, local data and tooling out of container images (L-04).
+.git
+.github
+.env
+.env.*
+!.env.example
+.secret_key
+instance/
+*.db
+*.sqlite3
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
+*.log
+SECURITY_AUDIT_REPORT.md

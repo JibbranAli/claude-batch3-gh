@@ -3,46 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Login App{% endblock %}</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #f1f4f9; color: #1f2937; padding: 20px;
-    }
-    .card {
-      background: #fff; width: 100%; max-width: {% block width %}400px{% endblock %};
-      padding: 32px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.08);
-    }
-    h1 { margin: 0 0 6px; font-size: 24px; }
-    .sub { margin: 0 0 24px; color: #6b7280; font-size: 14px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
-    input {
-      width: 100%; padding: 10px 12px; font-size: 15px;
-      border: 1px solid #d1d5db; border-radius: 8px;
-    }
-    input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
-    button {
-      width: 100%; margin-top: 22px; padding: 11px; font-size: 15px; font-weight: 600;
-      color: #fff; background: #2563eb; border: 0; border-radius: 8px; cursor: pointer;
-    }
-    button:hover { background: #1d4ed8; }
-    .alt { margin-top: 18px; text-align: center; font-size: 14px; color: #6b7280; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .flash { padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 12px; }
-    .flash.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-    .flash.success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
-    .opt { font-weight: 400; color: #9ca3af; }
-  </style>
+  <title>{% block title %}ShopMart{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <div class="card">
+  <div class="card {% block card_class %}{% endblock %}">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
     {% endwith %}
     {% block content %}{% endblock %}
   </div>
+  <div class="version">v2</div>
 </body>
 </html>
